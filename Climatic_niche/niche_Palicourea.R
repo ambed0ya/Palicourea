@@ -611,12 +611,13 @@ result <- df %>%
   arrange(bin_id)
 
 write_csv(result, "hummingbird_proportion_by_elevation_bin.csv")
+#Manually binned 4001-4700 after
 
 proportions<-read_csv("hummingbird_proportion_by_elevation_bin.csv")
 reggression<-lm(prop_hummingbird ~ bin_end, data = proportions)
 summary(reggression)
 
-ggplot(result, aes(x = bin_end, y = prop_hummingbird)) +
+ggplot(reggression, aes(x = bin_end, y = prop_hummingbird)) +
   geom_point(size = 2, color = "grey70") +
   geom_smooth(method = "lm", se = FALSE, color = "black") +
   labs(
