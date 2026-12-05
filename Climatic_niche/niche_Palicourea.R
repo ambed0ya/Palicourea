@@ -716,45 +716,45 @@ rownames(data4phylm) <- data4phylm$species
 models_main <- define_model_set(
   
   H1 = c(Infl_bin ~ Area_bin,
-    PC2  ~ PC2),
+    PC1  ~ PC1),
   
-  H2 = c(Area_bin ~ PC2,
+  H2 = c(Area_bin ~ PC1,
     Infl_bin ~ Area_bin),
   
   H3 = c(Infl_bin ~ Area_bin,
-    PC2  ~ Infl_bin),
+    PC1  ~ Infl_bin),
   
   H4 = c(Infl_bin ~ Area_bin,
-    PC2  ~ Area_bin),
+    PC1  ~ Area_bin),
   
-  H5 = c(Infl_bin ~ PC2,
+  H5 = c(Infl_bin ~ PC1,
     Area_bin  ~ Area_bin),
   
-  H6 = c(PC2  ~ Area_bin,
-    Infl_bin ~ PC2),
+  H6 = c(PC1  ~ Area_bin,
+    Infl_bin ~ PC1),
   
-  H7 = c(Infl_bin ~ PC2,
+  H7 = c(Infl_bin ~ PC1,
     Area_bin  ~ Infl_bin),
   
-  H8 = c(Infl_bin ~ PC2,
-    Area_bin  ~ PC2),
+  H8 = c(Infl_bin ~ PC1,
+    Area_bin  ~ PC1),
   
-  H9 = c(Infl_bin ~ Area_bin + PC2),
+  H9 = c(Infl_bin ~ Area_bin + PC1),
   
-  H10 = c(PC2  ~ Area_bin,
+  H10 = c(PC1  ~ Area_bin,
     Infl_bin ~ Infl_bin),
 
-  H11 = c(Area_bin ~ PC2,
+  H11 = c(Area_bin ~ PC1,
     Infl_bin ~ Infl_bin),
   
   H12 = c(Area_bin ~ Infl_bin,
-    PC2 ~ PC2),
+    PC1 ~ PC1),
   
-  H13 = c(PC2 ~ Infl_bin,
+  H13 = c(PC1 ~ Infl_bin,
     Area_bin ~ Area_bin),
   
   H14 = c(Area_bin ~ Infl_bin,
-    PC2 ~ Infl_bin)
+    PC1 ~ Infl_bin)
 )
 
 ##plotting to check model specification
@@ -777,7 +777,7 @@ summary(path_main)
 
 #Extracting standardized coefficients for the best model (and raw for continuous data):
 data_std <- data4phylm
-data_std$PC2_z <- as.numeric(scale(data_std$PC2))
+data_std$PC1_z <- as.numeric(scale(data_std$PC1))
 data_std$Infl01 <- ifelse(data_std$Infl_bin == "Hummingbird", 1, 0)
 data_std$Area01 <- ifelse(data_std$Area_bin == "Andean", 1, 0)
 
